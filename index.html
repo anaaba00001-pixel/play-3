@@ -214,7 +214,7 @@ function finish(m){
 }
 $('#prods').onclick=e=>{const b=e.target.closest('.pr');if(!b)return;const p=P[b.dataset.id];if(p.s<=0){S.err();msg('المنتج نفد من المخزون');return}add(+b.dataset.id,1)};
 $('#cart').onclick=e=>{const b=e.target.closest('.q');if(b)add(+b.dataset.c,+b.dataset.d)};
-$('#clr').onclick=()=>{if(st==='busy')return;cart={};st='idle';pin='';S.tap();msg('جاهز');render()};
+$('#clr').onclick=()=>{if(st==='busy')return;cart={};st='idle';pin='';$('#rc').classList.remove('on');S.tap();msg('جاهز');render()};
 $('#pay').onclick=startPay;
 document.querySelector('.meth').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.m)};
 $('#keys').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
